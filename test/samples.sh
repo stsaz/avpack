@@ -29,3 +29,4 @@ mkdir samples
 cd samples
 phiola rec -rat 48000 -m artist=A -m title=T -o 1.flac -u 0.001
 ffmpeg_encode 1.flac
+rm 1.flac

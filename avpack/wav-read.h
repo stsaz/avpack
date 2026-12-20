@@ -86,7 +86,7 @@ static int _wavread_findchunk(wavread *w, const void *data, const struct wav_bch
 	chunk->size = ffint_le_cpu32_ptr(ch->size);
 	chunk->flags |= (chunk->size % 2) ? WAV_F_PADD : 0;
 
-	_wavread_log(w, "chunk \"%4s\"  size:%u  off:%xU"
+	_wavread_log(w, "chunk \"%.4s\"  size:%u  off:%xU"
 		, ch->id, chunk->size, off);
 	return 0;
 }

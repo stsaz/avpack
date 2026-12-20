@@ -6,15 +6,18 @@
 #include <test/test.h>
 #include <avpack/shared.h>
 
-extern void test_apetag();
 extern void test_bmp();
-extern void test_cue();
-extern void test_icy();
 extern void test_jpg();
+extern void test_png();
+
+extern void test_cue();
 extern void test_m3u();
 extern void test_pls();
-extern void test_png();
+
+extern void test_apetag();
 extern void test_vorbistag();
+
+extern void test_icy();
 extern int test_reader(ffstr data, const char *ext);
 extern void test_writer();
 void test_gather();
@@ -25,16 +28,20 @@ struct test {
 };
 #define T(nm) { #nm, &test_ ## nm }
 static const struct test atests[] = {
-	T(apetag),
-	T(bmp),
-	T(cue),
 	T(gather),
-	T(icy),
+
+	T(bmp),
 	T(jpg),
+	T(png),
+
+	T(cue),
 	T(m3u),
 	T(pls),
-	T(png),
+
+	T(apetag),
 	T(vorbistag),
+
+	T(icy),
 	T(writer),
 };
 #undef T

@@ -13,7 +13,7 @@
 #include <avpack/mp4-read.h>
 #include <avpack/mpc-read.h>
 #include <avpack/ogg-codec-read.h>
-#include <avpack/ts-read.h>
+#include <avpack/ts-codec-read.h>
 #include <avpack/wav-read.h>
 #include <avpack/wv-read.h>
 
@@ -57,6 +57,7 @@ int test_reader(ffstr data, const char *ext)
 		xlog("ERROR  avpk_open()");
 		goto fin;
 	}
+	unsigned result = 0;
 	ffuint64 off = 0;
 	ffstr in = {};
 	int r, iframe = 0;
@@ -84,7 +85,8 @@ int test_reader(ffstr data, const char *ext)
 			break;
 
 		case AVPK_DATA:
-			xlog("frame #%u  output:%L  %u @%U"
+			result |= 1U << AVPK_DATA;
+			xlog("frame #%u  output:%L  %d @%D"
 				, iframe++, res.frame.len, res.frame.duration, res.frame.pos);
 			break;
 
@@ -118,5 +120,5 @@ int test_reader(ffstr data, const char *ext)
 
 fin:
 	avpk_close(&ar);
-	return ok;
+	return (result & (1 << AVPK_DATA)) ? ok : 0;
 }

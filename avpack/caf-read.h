@@ -195,7 +195,7 @@ static inline int cafread_process(cafread *c, ffstr *input, ffstr *output)
 			const struct caf_chunk *cc = (struct caf_chunk*)c->chunk.ptr;
 			c->chunk_size = ffint_be_cpu64_ptr(cc->size);
 			ffuint64 chunk_off = c->inoff - ffstream_used(&c->stream) - sizeof(struct caf_chunk);
-			_cafread_log(c, "type:%*s  size:%D  off:%xU"
+			_cafread_log(c, "type:%.*s  size:%D  off:%xU"
 				, (ffsize)4, cc->type, c->chunk_size, chunk_off);
 
 			const struct caf_binchunk *ch = NULL;

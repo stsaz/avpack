@@ -1,15 +1,12 @@
 # avpack test makefile
 
 ROOT := ../..
-AVPACK_DIR := $(ROOT)/avpack
-FFBASE_DIR := $(ROOT)/ffbase
+AVPACK := $(ROOT)/avpack
+FFBASE := $(ROOT)/ffbase
 
-include $(FFBASE_DIR)/conf.mk
+include $(FFBASE)/conf.mk
 
-TESTER := avpack-test
-ifeq "$(OS)" "windows"
-	TESTER := avpack-test.exe
-endif
+EXE := avpack-test$(DOTEXE)
 
 OBJ := main.o \
 	\
@@ -29,13 +26,13 @@ OBJ := main.o \
 	reader.o \
 	writer.o
 
-default: $(TESTER)
+default: $(EXE)
 
 clean:
-	$(RM) $(TESTER) $(OBJ)
+	$(RM) $(EXE) $(OBJ)
 
-CFLAGS += -MMD -MP -I$(AVPACK_DIR) -I$(FFBASE_DIR) \
-	-Wall -Wextra \
+CFLAGS += -MMD -MP -I$(AVPACK) -I$(FFBASE) \
+	-Wall \
 	-fvisibility=hidden -fno-strict-aliasing
 CFLAGS += -DFF_DEBUG -O0 -g
 CXXFLAGS += $(CFLAGS)
@@ -45,11 +42,11 @@ CFLAGS += -std=gnu99
 
 -include $(wildcard *.d)
 
-%.o: $(AVPACK_DIR)/test/%.c
+%.o: $(AVPACK)/test/%.c
 	$(C) $(CFLAGS) $< -o $@
 
-%.o: $(AVPACK_DIR)/test/%.cpp
+%.o: $(AVPACK)/test/%.cpp
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(TESTER): $(OBJ)
+$(EXE): $(OBJ)
 	$(LINK) $+ $(LINKFLAGS) -o $@

@@ -175,7 +175,7 @@ static void _aviread_chunkinfo(aviread *a, const void *data, const struct avi_bi
 	chunk->size = ffint_le_cpu32_ptr(ch->size);
 	chunk->flags |= (chunk->size % 2) ? AVI_F_PADD : 0;
 
-	_aviread_log(a, "\"%4s\"  size:%u  offset:%xU"
+	_aviread_log(a, "\"%.4s\"  size:%u  offset:%xU"
 		, ch->id, chunk->size, off);
 }
 
@@ -185,7 +185,7 @@ static int _aviread_chunk(aviread *a)
 	struct aviread_chunk *chunk = &a->chunks[a->ictx];
 
 	if (chunk->flags & AVI_F_LIST) {
-		_aviread_log(a, "LIST \"%4s\"", a->gbuf.ptr);
+		_aviread_log(a, "LIST \"%.4s\"", a->gbuf.ptr);
 		r = avi_chunk_find(chunk->ctx, a->gbuf.ptr);
 		if (r != -1) {
 			const struct avi_binchunk *bch = &chunk->ctx[r];

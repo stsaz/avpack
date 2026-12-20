@@ -311,7 +311,7 @@ static inline int mpcread_process(mpcread *m, ffstr *input, ffstr *output)
 			m->blk_off = m->off - m->chunk.len;
 			m->blk_dataoff = 2 + r;
 
-			_mpcr_log(m, "block:%2s  size:%U  offset:%xU"
+			_mpcr_log(m, "block:%.2s  size:%U  offset:%xU"
 				, m->chunk.ptr, m->blk_size, m->blk_off);
 
 			if (m->blk_size < m->blk_dataoff) {

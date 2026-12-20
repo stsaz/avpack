@@ -192,7 +192,7 @@ static inline const char* mp4read_error(mp4read *m)
 	if (m->boxes[m->ictx].name[0] == '\0')
 		return errs[m->err];
 
-	ffs_format(m->errmsg, sizeof(m->errmsg), "%4s: %s%Z"
+	ffs_format(m->errmsg, sizeof(m->errmsg), "%.4s: %s%Z"
 		, m->boxes[m->ictx].name, errs[m->err]);
 	return m->errmsg;
 }
@@ -273,7 +273,7 @@ static inline int _mp4_box_parse(mp4read *m, struct mp4_box *parent, struct mp4_
 	}
 
 	ffuint64 box_off = m->off - ffstream_used(&m->stream);
-	_mp4read_log(m, "%*c%4s  %U  @%xU"
+	_mp4read_log(m, "%*c%.4s  %U  @%xU"
 		, (ffsize)m->ictx, ' '
 		, b->type, box->osize, box_off);
 

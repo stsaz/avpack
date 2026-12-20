@@ -3,6 +3,7 @@
 */
 
 #pragma once
+#include <ffbase/string.h>
 
 enum MMTAG {
 	MMTAG_UNKNOWN,
@@ -44,10 +45,10 @@ static inline ffsize avpk_pic_write(void *dst, const struct avpk_pic *meta, ffst
 	if (dst == NULL)
 		return 8 + ffsz_len(meta->mime) + 1 + ffsz_len(meta->desc) + 1 + data.len;
 
-	char *p = ffmem_copy(dst, "avpkpict", 8);
-	p = ffmem_copy(p, meta->mime, ffsz_len(meta->mime) + 1);
-	p = ffmem_copy(p, meta->desc, ffsz_len(meta->desc) + 1);
-	p = ffmem_copy(p, data.ptr, data.len);
+	char *p = (char*)ffmem_copy(dst, "avpkpict", 8);
+	p = (char*)ffmem_copy(p, meta->mime, ffsz_len(meta->mime) + 1);
+	p = (char*)ffmem_copy(p, meta->desc, ffsz_len(meta->desc) + 1);
+	p = (char*)ffmem_copy(p, data.ptr, data.len);
 	return p - (char*)dst;
 }
 
